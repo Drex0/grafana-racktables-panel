@@ -1,0 +1,18 @@
+{
+  "type": "panel",
+  "name": "RackTables DC View",
+  "id": "yourorg-racktables-dc",
+  "info": {
+    "description": "Displays data center racks/cabinets using data from a MySQL RackTables database.",
+    "author": {
+      "name": "Your Org"
+    },
+    "keywords": ["rack", "cabinet", "racktables", "datacenter"],
+    "logos": {},
+    "links": [],
+    "version": "0.1.0",
+    "updated": "2026-01-20"
+  },
+  "includes": [],
+  "backend": false
+}

@@ -1,0 +1,21 @@
+{
+  "name": "grafana-racktables-panel",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "grafana-toolkit plugin:dev",
+    "build": "grafana-toolkit plugin:build",
+    "test": "echo \"No tests defined\" && exit 0"
+  },
+  "devDependencies": {
+    "@grafana/toolkit": "^9.0.0",
+    "typescript": "^4.9.5"
+  },
+  "dependencies": {
+    "@grafana/data": "^9.0.0",
+    "@grafana/runtime": "^9.0.0",
+    "@grafana/ui": "^9.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
