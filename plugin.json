@@ -1,11 +1,11 @@
 {
   "type": "panel",
   "name": "RackTables DC View",
-  "id": "yourorg-racktables-dc",
+  "id": "pzmanor-racktables-dc",
   "info": {
     "description": "Displays data center racks/cabinets using data from a MySQL RackTables database.",
     "author": {
-      "name": "Your Org"
+      "name": "pzmanor"
     },
     "keywords": ["rack", "cabinet", "racktables", "datacenter"],
     "logos": {},
