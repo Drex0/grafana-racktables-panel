@@ -1,0 +1,27 @@
+{
+  "type": "panel",
+  "name": "RackTables DC View",
+  "id": "pzmanor-racktables-dc",
+  "info": {
+    "description": "Displays data center racks/cabinets using data from a MySQL RackTables database.",
+    "author": {
+      "name": "pzmanor"
+    },
+    "keywords": ["rack", "cabinet", "racktables", "datacenter"],
+    "logos": {},
+    "links": [],
+    "version": "0.1.0",
+    "updated": "2026-01-20"
+  },
+  "includes": [
+    {
+      "type": "panel",
+      "name": "RackTables DC View",
+      "path": "module.js"
+    }
+  ],
+  "dependencies": {
+    "grafanaVersion": "9.0.0"
+  },
+  "backend": false
+}

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PanelProps } from '@grafana/data';
-import { PanelOptionsGroup, Button, Input, Select } from '@grafana/ui';
+import { PanelProps, PanelPlugin } from '@grafana/data';
 import { getDataSourceSrv } from '@grafana/runtime';
 import { RackView } from './components/RackView';
 
@@ -13,7 +12,7 @@ type Rack = {
 };
 
 export const RackPanel: React.FC<Props> = ({ width, height }) => {
-  const [datasources, setDatasources] = useState<Array<any>>([]);
+  const [datasources, setDatasources] = useState<any[]>([]);
   const [selectedDs, setSelectedDs] = useState<string>('');
   const [sql, setSql] = useState<string>('SELECT id, name, units FROM racks ORDER BY name;');
   const [racks, setRacks] = useState<Rack[]>([]);
@@ -106,22 +105,24 @@ export const RackPanel: React.FC<Props> = ({ width, height }) => {
 
   return (
     <div style={{ width, height, padding: 8 }}>
-      <PanelOptionsGroup title="Datasource & Query">
+      <div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <Select
-            options={datasources}
-            value={selectedDs}
-            onChange={(v: any) => setSelectedDs(v)}
-            aria-label="Datasource"
-            width={30}
-          />
-          <Input value={sql} onChange={(e) => setSql((e.target as HTMLInputElement).value)} width={60} />
-          <Button onClick={runSql} variant="primary" disabled={loading}>
+          <label>
+            Datasource
+            <select value={selectedDs} onChange={(e) => setSelectedDs((e.target as HTMLSelectElement).value)} style={{ marginLeft: 8 }}>
+              {datasources.map((d: any) => (
+                <option key={d.value} value={d.value}>{d.label}</option>
+              ))}
+            </select>
+          </label>
+
+          <input value={sql} onChange={(e) => setSql((e.target as HTMLInputElement).value)} style={{ flex: '1 1 auto' }} />
+          <button onClick={runSql} disabled={loading}>
             {loading ? 'Running...' : 'Run SQL'}
-          </Button>
+          </button>
         </div>
         {error && <div style={{ color: 'var(--error-9)', marginTop: 8 }}>{error}</div>}
-      </PanelOptionsGroup>
+      </div>
 
       <div style={{ marginTop: 12 }}>
         <RackView racks={racks} />
@@ -130,4 +131,4 @@ export const RackPanel: React.FC<Props> = ({ width, height }) => {
   );
 };
 
-export const plugin = new (require('@grafana/data').PanelPlugin)(RackPanel as any);
+export const plugin = new PanelPlugin(RackPanel as any);
